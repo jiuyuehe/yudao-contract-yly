@@ -33,6 +33,16 @@ public class CrmBusinessSaveReqVO {
     @NotNull(message = "客户不能为空")
     private Long customerId;
 
+    @Schema(description = "商机类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @DiffLogField(name = "商机类型", function = CrmCustomerParseFunction.NAME)
+    @NotNull(message = "商机类型不能为空")
+    private Long bizType;
+
+
+    @Schema(description = "渠道商编号",  example = "10299")
+    @DiffLogField(name = "渠道商编号", function = CrmCustomerParseFunction.NAME)
+    private Long bizBelong;
+
     @Schema(description = "下次联系时间")
     @DiffLogField(name = "下次联系时间")
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)

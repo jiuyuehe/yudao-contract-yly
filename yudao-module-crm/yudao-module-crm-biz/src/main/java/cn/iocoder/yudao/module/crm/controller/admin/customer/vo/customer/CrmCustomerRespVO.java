@@ -1,10 +1,12 @@
 package cn.iocoder.yudao.module.crm.controller.admin.customer.vo.customer;
 
+import cn.iocoder.yudao.framework.common.validation.Mobile;
 import cn.iocoder.yudao.framework.excel.core.annotations.DictFormat;
 import cn.iocoder.yudao.framework.excel.core.convert.DictConvert;
 import cn.iocoder.yudao.module.infra.enums.DictTypeConstants;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -60,6 +62,10 @@ public class CrmCustomerRespVO {
     @DictFormat(DictTypeConstants.BOOLEAN_STRING)
     private Boolean dealStatus;
 
+    @Schema(description = "单位负责人", example = "王小怪")
+    @DiffLogField(name = "单位负责人")
+    private String ceo;
+
     @Schema(description = "手机", example = "25682")
     @ExcelProperty("手机")
     private String mobile;
@@ -94,6 +100,11 @@ public class CrmCustomerRespVO {
     @ExcelProperty(value = "所属行业", converter = DictConvert.class)
     @DictFormat(cn.iocoder.yudao.module.crm.enums.DictTypeConstants.CRM_CUSTOMER_INDUSTRY)
     private Integer industryId;
+
+    @Schema(description = "客户类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "13563")
+    @ExcelProperty(value = "客户类型", converter = DictConvert.class)
+    @DictFormat(cn.iocoder.yudao.module.crm.enums.DictTypeConstants.CRM_CUSTOMER_TYPE)
+    private Integer type;
 
     @Schema(description = "客户等级", requiredMode = Schema.RequiredMode.REQUIRED, example = "13563")
     @ExcelProperty(value = "客户等级", converter = DictConvert.class)

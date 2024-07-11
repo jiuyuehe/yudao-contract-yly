@@ -71,6 +71,12 @@ public class CrmCustomerDO extends BaseDO {
      */
     private Boolean dealStatus;
 
+
+    /**
+     * 单位负责人
+     */
+    private String ceo;
+
     /**
      * 手机
      */
@@ -107,6 +113,12 @@ public class CrmCustomerDO extends BaseDO {
      * 对应字典 {@link DictTypeConstants#CRM_CUSTOMER_INDUSTRY}
      */
     private Integer industryId;
+    /**
+     * 客户分类
+     *
+     * 对应字典 {@link DictTypeConstants#CRM_CUSTOMER_TYPE}
+     */
+    private Integer type;
     /**
      * 客户等级
      *

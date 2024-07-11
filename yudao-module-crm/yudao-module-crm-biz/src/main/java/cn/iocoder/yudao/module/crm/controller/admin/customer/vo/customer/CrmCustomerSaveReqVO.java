@@ -5,10 +5,8 @@ import cn.iocoder.yudao.framework.common.validation.Mobile;
 import cn.iocoder.yudao.framework.common.validation.Telephone;
 import cn.iocoder.yudao.framework.excel.core.annotations.DictFormat;
 import cn.iocoder.yudao.module.crm.enums.customer.CrmCustomerLevelEnum;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerIndustryParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerLevelParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerSourceParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.SysAreaParseFunction;
+import cn.iocoder.yudao.module.crm.enums.customer.CrmCustomerTypeEnum;
+import cn.iocoder.yudao.module.crm.framework.operatelog.core.*;
 import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
@@ -43,6 +41,10 @@ public class CrmCustomerSaveReqVO {
     @Schema(description = "负责人的用户编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "13563")
     @NotNull(message = "负责人的用户编号不能为空")
     private Long ownerUserId;
+
+    @Schema(description = "单位负责人", example = "王小怪")
+    @DiffLogField(name = "单位负责人")
+    private String ceo;
 
     @Schema(description = "手机", example = "18000000000")
     @DiffLogField(name = "手机")
@@ -82,6 +84,11 @@ public class CrmCustomerSaveReqVO {
     @DiffLogField(name = "所属行业", function = CrmCustomerIndustryParseFunction.NAME)
     @DictFormat(CRM_CUSTOMER_INDUSTRY)
     private Integer industryId;
+
+    @Schema(description = "客户类型", example = "2")
+    @DiffLogField(name = "客户类型", function = CrmCustomerTypeParseFunction.NAME)
+    @InEnum(CrmCustomerTypeEnum.class)
+    private Integer type;
 
     @Schema(description = "客户等级", example = "2")
     @DiffLogField(name = "客户等级", function = CrmCustomerLevelParseFunction.NAME)

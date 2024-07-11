@@ -184,6 +184,12 @@ public class CrmBusinessController {
         // 1.1 获取客户列表
         Map<Long, CrmCustomerDO> customerMap = customerService.getCustomerMap(
                 convertSet(list, CrmBusinessDO::getCustomerId));
+
+        // 1.11 渠道商列表
+        Map<Long, CrmCustomerDO> customerbelongMap = customerService.getCustomerMap(
+                convertSet(list, CrmBusinessDO::getBizBelong));
+
+
         // 1.2 获取创建人、负责人列表
         Map<Long, AdminUserRespDTO> userMap = adminUserApi.getUserMap(convertListByFlatMap(list,
                 contact -> Stream.of(NumberUtils.parseLong(contact.getCreator()), contact.getOwnerUserId())));
@@ -197,6 +203,8 @@ public class CrmBusinessController {
         return BeanUtils.toBean(list, CrmBusinessRespVO.class, businessVO -> {
             // 2.1 设置客户名称
             MapUtils.findAndThen(customerMap, businessVO.getCustomerId(), customer -> businessVO.setCustomerName(customer.getName()));
+            // 设置渠道商id
+            MapUtils.findAndThen(customerbelongMap, businessVO.getBizBelong(), customer -> businessVO.setBizBelongCustomerName(customer.getName()));
             // 2.2 设置创建人、负责人名称
             MapUtils.findAndThen(userMap, NumberUtils.parseLong(businessVO.getCreator()),
                     user -> businessVO.setCreatorName(user.getNickname()));

@@ -1,8 +1,11 @@
 package cn.iocoder.yudao.module.crm.controller.admin.business.vo.business;
 
+import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerParseFunction;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -29,6 +32,20 @@ public class CrmBusinessRespVO {
     @Schema(description = "客户名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "李四")
     @ExcelProperty("客户名称")
     private String customerName;
+
+    @Schema(description = "商机类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @NotNull(message = "商机类型不能为空")
+    private Long bizType;
+
+
+    @Schema(description = "渠道商编号",  example = "10299")
+    @DiffLogField(name = "渠道商编号", function = CrmCustomerParseFunction.NAME)
+    private Long bizBelong;
+
+    @Schema(description = "渠道商企业名称",  example = "10299")
+    @DiffLogField(name = "渠道商企业名称", function = CrmCustomerParseFunction.NAME)
+    private String bizBelongCustomerName;
+
 
     @Schema(description = "跟进状态", requiredMode = Schema.RequiredMode.REQUIRED, example ="true")
     @ExcelProperty("跟进状态")

@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.crm.dal.dataobject.business;
 import cn.iocoder.yudao.framework.mybatis.core.dataobject.BaseDO;
 import cn.iocoder.yudao.module.crm.dal.dataobject.customer.CrmCustomerDO;
 import cn.iocoder.yudao.module.crm.enums.business.CrmBusinessEndStatusEnum;
+import cn.iocoder.yudao.module.crm.enums.business.CrmBusinessTypeEnum;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -41,6 +42,20 @@ public class CrmBusinessDO extends BaseDO {
      * 关联 {@link CrmCustomerDO#getId()}
      */
     private Long customerId;
+
+    /**
+     * 客户编号
+     *
+     * 枚举 {@link CrmBusinessTypeEnum}
+     */
+    private int bizType;
+
+    /**
+     * 客户归属编号（渠道商编号）
+     *
+     * 关联 {@link CrmCustomerDO#getId()}
+     */
+    private Long bizBelong;
 
     /**
      * 跟进状态
