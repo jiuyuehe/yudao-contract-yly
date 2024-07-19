@@ -39,10 +39,15 @@ public class CrmClueDO extends BaseDO {
      * 跟进状态
      */
     private Boolean followUpStatus;
+
     /**
      * 最后跟进时间
      */
     private LocalDateTime contactLastTime;
+    /**
+     * 线索联系人
+     */
+    private String contactName;
     /**
      * 最后跟进内容
      */
@@ -121,7 +126,7 @@ public class CrmClueDO extends BaseDO {
      */
     private Integer source;
     /**
-     * 备注
+     * 备注（描述线索的内容）
      */
     private String remark;
 

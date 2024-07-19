@@ -5,7 +5,9 @@ import cn.iocoder.yudao.framework.excel.core.convert.DictConvert;
 import cn.iocoder.yudao.module.infra.enums.DictTypeConstants;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.ToString;
 
@@ -61,6 +63,11 @@ public class CrmClueRespVO {
     @Schema(description = "客户名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "客户名称")
     @ExcelProperty("客户名称")
     private String customerName;
+
+    @Schema(description = "线索联系人", example = "你好先生")
+    @DiffLogField(name = "线索联系人")
+    @NotNull(message = "线索联系人不能为空")
+    private String contactName;
 
     @Schema(description = "手机号", example = "18000000000")
     @ExcelProperty("手机号")

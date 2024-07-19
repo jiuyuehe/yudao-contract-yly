@@ -49,6 +49,11 @@ public class CrmClueSaveReqVO {
     @NotNull(message = "负责人编号不能为空")
     private Long ownerUserId;
 
+    @Schema(description = "线索联系人", example = "你好先生")
+    @DiffLogField(name = "线索联系人")
+    @NotNull(message = "线索联系人不能为空")
+    private String contactName;
+
     @Schema(description = "手机号", example = "18000000000")
     @DiffLogField(name = "手机号")
     @Mobile
@@ -99,11 +104,7 @@ public class CrmClueSaveReqVO {
 
     @Schema(description = "客户描述", example = "任意文字")
     @DiffLogField(name = "客户描述")
-    @Size(max = 4096, message = "客户描述长度不能超过 4096 个字符")
-    private String description;
-
-    @Schema(description = "备注", example = "随便")
-    @DiffLogField(name = "备注")
+    @Size(max = 399, message = "客户描述长度不能超过 399 个字符")
     private String remark;
 
 }
