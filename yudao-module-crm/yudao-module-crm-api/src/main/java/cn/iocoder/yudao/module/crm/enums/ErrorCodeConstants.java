@@ -103,6 +103,6 @@ public interface ErrorCodeConstants {
     ErrorCode FOLLOW_UP_RECORD_NOT_EXISTS = new ErrorCode(1_020_013_000, "跟进记录不存在");
     ErrorCode FOLLOW_UP_RECORD_DELETE_DENIED = new ErrorCode(1_020_013_001, "删除跟进记录失败，原因：没有权限");
 
-    // ========== 数据统计 1_020_014_000 ==========
-
+    // ========== 数据统计 1_020_022_000 ==========
+    ErrorCode LIC_NOT_EXISTS = new ErrorCode(1_020_022_000, "授权lic管理不存在");
 }

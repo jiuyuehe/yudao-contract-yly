@@ -160,4 +160,15 @@ public interface LogRecordConstants {
     String CRM_RECEIVABLE_PLAN_DELETE_SUB_TYPE = "删除回款计划";
     String CRM_RECEIVABLE_PLAN_DELETE_SUCCESS = "删除了合同【{getContractById{#receivablePlan.contractId}}】的第【{{#receivablePlan.period}}】期回款计划";
 
+
+    // ======================= CRM_LIC 授权 =======================
+
+    String CRM_LIC_TYPE = "Lic授权";
+    String CRM_LIC_CREATE_TYPE = "新增授权";
+    String CRM_LIC_CREATE_SUCCESS = "新增了授权【{{#lic.name}}】";
+    String CRM_LIC_UPDATE_TYPE = "更新授权";
+    String CRM_LIC_UPDATE_SUCCESS = "更新了授权【{{#lic.name}}】";
+    String CRM_LIC_DELETE_TYPE = "删除授权";
+    String CRM_LIC_DELETE_SUCCESS = "删除了授权【{{#lic.name}}】";
+    String CRM_LIC_SUBMIT_SUCCESS = "提交编号为【{{#lic.ysn}}】的授权成功";
 }

@@ -362,3 +362,26 @@
 | ![](/.image/admin-uniapp/07.png) | ![](/.image/admin-uniapp/08.png) | ![](/.image/admin-uniapp/09.png) |
 
 目前已经实现登录、我的、工作台、编辑资料、头像修改、密码修改、常见问题、关于我们等基础功能。
+
+
+
+
+
+###
+创建mysql账号 crm
+
+mysql -u root -p
+CREATE USER 'crm'@'%' IDENTIFIED BY 'Crm@123456';
+GRANT ALL PRIVILEGES ON *.* TO 'crm'@'%';
+FLUSH PRIVILEGES;
+exit;
+
+
+
+## 代码生成 issues
+- 自己添加菜单和权限
+- 前端表单日期格式： 转换为时间戳后台才能解析
+- 操作日志添加 : src/main/java/cn/iocoder/yudao/module/crm/controller/admin/operatelog/CrmOperateLogController.java 添加类型映射
+- 接口权限添加
+- UI权限添加 ： 用户角色- 菜单权限/按钮权限-注销重登
+
