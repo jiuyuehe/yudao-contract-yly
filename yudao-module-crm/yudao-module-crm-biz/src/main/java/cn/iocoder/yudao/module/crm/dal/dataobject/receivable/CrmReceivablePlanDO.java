@@ -89,4 +89,9 @@ public class CrmReceivablePlanDO extends BaseDO {
      */
     private String remark;
 
+    /**
+     * 发票是否开具
+     */
+    private Boolean invoiceIssued;
+
 }

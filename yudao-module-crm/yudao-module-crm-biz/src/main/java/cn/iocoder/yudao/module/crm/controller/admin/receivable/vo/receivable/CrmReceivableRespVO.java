@@ -90,4 +90,7 @@ public class CrmReceivableRespVO {
     @ExcelProperty("创建人名字")
     private String creatorName;
 
+    @Schema(description = "发票是否开具", example = "false")
+    private Boolean invoiceIssued;
+
 }

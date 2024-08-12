@@ -202,4 +202,10 @@ public interface CrmContractService {
      */
     List<CrmContractDO> getContractListByCustomerIdOwnerUserId(Long customerId, Long ownerUserId);
 
+
+    /***
+     * 系统合同统计
+     * @return
+     */
+    Map<String, Long> getContractStatistics();
 }

@@ -9,6 +9,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
+import java.time.LocalDateTime;
+
 @Schema(description = "管理后台 - CRM 合同分页 Request VO")
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -23,6 +25,7 @@ public class CrmContractPageReqVO extends PageParam {
      * 过期类型 - 已过期
      */
     public static  final Integer EXPIRY_TYPE_EXPIRED = 2;
+
 
     @Schema(description = "合同编号", example = "XYZ008")
     private String no;

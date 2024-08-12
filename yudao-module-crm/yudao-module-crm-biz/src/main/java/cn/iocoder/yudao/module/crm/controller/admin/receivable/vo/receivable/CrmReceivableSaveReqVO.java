@@ -55,4 +55,7 @@ public class CrmReceivableSaveReqVO {
     @DiffLogField(name = "备注")
     private String remark;
 
+    @Schema(description = "发票是否开具", example = "false")
+    private Boolean invoiceIssued;
+
 }

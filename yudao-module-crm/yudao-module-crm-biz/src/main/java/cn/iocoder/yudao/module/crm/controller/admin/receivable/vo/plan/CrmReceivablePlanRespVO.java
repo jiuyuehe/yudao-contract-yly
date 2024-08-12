@@ -74,6 +74,11 @@ public class CrmReceivablePlanRespVO {
     @ExcelProperty("备注")
     private String remark;
 
+    @Schema(description = "发票是否开具", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("发票是否开具")
+    private Boolean invoiceIssued;
+
+
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @ExcelProperty("创建时间")
     private LocalDateTime createTime;

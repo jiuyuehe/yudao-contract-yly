@@ -25,9 +25,7 @@ public enum CrmBizTypeEnum implements IntArrayValuable {
     CRM_PRODUCT(6, "产品"),
     CRM_RECEIVABLE(7, "回款"),
     CRM_RECEIVABLE_PLAN(8, "回款计划"),
-
-    CRM_LIC(100, "Lic授权")
-    ;
+    CRM_LIC(100, "Lic授权");
 
 
     public static final int[] ARRAYS = Arrays.stream(values()).mapToInt(CrmBizTypeEnum::getType).toArray();

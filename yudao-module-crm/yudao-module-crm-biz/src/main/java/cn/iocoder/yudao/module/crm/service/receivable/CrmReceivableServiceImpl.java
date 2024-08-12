@@ -189,6 +189,9 @@ public class CrmReceivableServiceImpl implements CrmReceivableService {
             return null;
         }
         CrmReceivablePlanDO receivablePlan = receivablePlanService.getReceivablePlan(planId);
+        if (receivablePlan == null) {
+            return null;
+        }
         return receivablePlan.getPeriod();
     }
 

@@ -45,7 +45,9 @@ import org.springframework.validation.annotation.Validated;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.*;
@@ -412,4 +414,22 @@ public class CrmContractServiceImpl implements CrmContractService {
         return contractMapper.selectListByCustomerIdOwnerUserId(customerId, ownerUserId);
     }
 
+    @Override
+    public Map<String, Long> getContractStatistics() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime upcomingDate = now.plusDays(60);
+
+        Long totalContracts = contractMapper.selectCount(null);
+        Long activeContracts = contractMapper.selectCountByCondition(now, null);
+        Long expiredContracts = contractMapper.selectCountByCondition(null, now);
+        Long upcomingExpiryContracts = contractMapper.selectCountByCondition(now, upcomingDate);
+
+        Map<String, Long> statistics = new HashMap<>();
+        statistics.put("totalContracts", totalContracts);
+        statistics.put("activeContracts", activeContracts);
+        statistics.put("expiredContracts", expiredContracts);
+        statistics.put("upcomingExpiryContracts", upcomingExpiryContracts);
+
+        return statistics;
+    }
 }

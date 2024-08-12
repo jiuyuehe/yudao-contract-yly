@@ -91,4 +91,9 @@ public class CrmReceivableDO extends BaseDO {
      */
     private Integer auditStatus;
 
+    /**
+     * 发票是否开具
+     */
+    private Boolean invoiceIssued;
+
 }
