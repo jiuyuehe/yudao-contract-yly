@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.crm.service.permission.bo;
 import cn.iocoder.yudao.framework.common.validation.InEnum;
 import cn.iocoder.yudao.module.crm.enums.common.CrmBizTypeEnum;
 import cn.iocoder.yudao.module.crm.enums.permission.CrmPermissionLevelEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -50,4 +51,24 @@ public class CrmPermissionTransferReqBO {
      */
     private Integer oldOwnerPermissionLevel;
 
+    /***
+     * crmAdmin 直接转移客户时处理老用户
+     */
+    private Long oldOwnerUserId;
+
+    /**
+     * 添加新构造
+     * @param userId
+     * @param type
+     * @param id
+     * @param newOwnerUserId
+     * @param oldOwnerPermissionLevel
+     */
+    public CrmPermissionTransferReqBO(Long userId, Integer type, Long id, Long newOwnerUserId, Integer oldOwnerPermissionLevel) {
+        this.userId  = userId;
+        this.bizType = type;
+        this.bizId = id;
+        this.newOwnerUserId = newOwnerUserId;
+        this.oldOwnerPermissionLevel = oldOwnerPermissionLevel;
+    }
 }

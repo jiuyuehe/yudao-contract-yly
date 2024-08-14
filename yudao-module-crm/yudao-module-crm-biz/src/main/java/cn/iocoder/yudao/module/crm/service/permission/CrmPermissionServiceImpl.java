@@ -210,12 +210,14 @@ public class CrmPermissionServiceImpl implements CrmPermissionService {
         CrmPermissionDO oldPermission = permissionMapper.selectByBizTypeAndBizIdByUserId(
                 transferReqBO.getBizType(), transferReqBO.getBizId(), transferReqBO.getUserId());
         String bizTypeName = CrmBizTypeEnum.getNameByType(transferReqBO.getBizType());
-        if (oldPermission == null // 不是拥有者，并且不是超管
-                || (!isOwner(oldPermission.getLevel()) && !CrmPermissionUtils.isCrmAdmin())) {
-            throw exception(CRM_PERMISSION_DENIED, bizTypeName);
+        if(!CrmPermissionUtils.isCrmAdmin()){
+            if(oldPermission == null // 不是拥有者，并且不是超管
+                    || (!isOwner(oldPermission.getLevel()))){
+                throw exception(CRM_PERMISSION_DENIED, bizTypeName);
+            }
         }
         // 1.1 校验转移对象是否已经是该负责人
-        if (ObjUtil.equal(transferReqBO.getNewOwnerUserId(), oldPermission.getUserId())) {
+        if (oldPermission != null && ObjUtil.equal(transferReqBO.getNewOwnerUserId(), oldPermission.getUserId())) {
             throw exception(CRM_PERMISSION_MODEL_TRANSFER_FAIL_OWNER_USER_EXISTS, bizTypeName);
         }
         // 1.2 校验新负责人是否存在
@@ -237,10 +239,10 @@ public class CrmPermissionServiceImpl implements CrmPermissionService {
 
         // 3. 修改老负责人的权限
         if (transferReqBO.getOldOwnerPermissionLevel() != null) {
-            permissionMapper.updateById(new CrmPermissionDO().setId(oldPermission.getId())
+            permissionMapper.updateById(new CrmPermissionDO().setId(transferReqBO.getOldOwnerUserId())
                     .setLevel(transferReqBO.getOldOwnerPermissionLevel()));
         } else {
-            permissionMapper.deleteById(oldPermission.getId());
+            permissionMapper.deleteById(transferReqBO.getOldOwnerUserId());
         }
     }
 
@@ -322,9 +324,15 @@ public class CrmPermissionServiceImpl implements CrmPermissionService {
 
     @Override
     public boolean hasPermission(Integer bizType, Long bizId, Long userId, CrmPermissionLevelEnum level) {
-        List<CrmPermissionDO> permissionList = permissionMapper.selectByBizTypeAndBizId(bizType, bizId);
-        return anyMatch(permissionList, permission ->
-                ObjUtil.equal(permission.getUserId(), userId) && ObjUtil.equal(permission.getLevel(), level.getLevel()));
+        if(!CrmPermissionUtils.isCrmAdmin()){
+            List<CrmPermissionDO> permissionList = permissionMapper.selectByBizTypeAndBizId(bizType, bizId);
+            // 检查用户是否具有直接权限
+            return anyMatch(permissionList, permission ->
+                    ObjUtil.equal(permission.getUserId(), userId) && ObjUtil.equal(permission.getLevel(), level.getLevel()));
+        }else{
+            // 管理员,直接返回有权限;
+            return true;
+        }
     }
 
     public CrmPermissionDO hasAnyPermission(Integer bizType, Long bizId, Long userId) {

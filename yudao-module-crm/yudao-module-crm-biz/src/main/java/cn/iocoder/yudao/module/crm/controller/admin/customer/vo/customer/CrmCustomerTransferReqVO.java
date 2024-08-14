@@ -36,4 +36,7 @@ public class CrmCustomerTransferReqVO {
     @Schema(description = "同时转移", requiredMode = Schema.RequiredMode.REQUIRED, example = "10430")
     private List<Integer> toBizTypes;
 
+    @Schema(description = "老负责人ID[用于crmAdmin,直接操作转移客户的时候,处理老负责人]", requiredMode = Schema.RequiredMode.REQUIRED, example = "140")
+    private Long oldOwnerUserId;
+
 }
