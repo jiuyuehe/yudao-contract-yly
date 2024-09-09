@@ -36,6 +36,8 @@ import static org.mockito.Mockito.*;
 @Import(LicServiceImpl.class)
 public class LicServiceImplTest extends BaseDbUnitTest {
 
+
+
     @Resource
     private LicServiceImpl licService;
 

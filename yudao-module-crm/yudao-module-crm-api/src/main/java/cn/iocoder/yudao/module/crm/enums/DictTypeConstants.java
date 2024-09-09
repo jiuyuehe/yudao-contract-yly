@@ -10,6 +10,7 @@ public interface DictTypeConstants {
     String CRM_CUSTOMER_INDUSTRY = "crm_customer_industry"; // CRM 客户所属行业
     String CRM_CUSTOMER_LEVEL = "crm_customer_level"; // CRM 客户等级
     String CRM_CUSTOMER_TYPE = "crm_customer_type"; // CRM 客户分类（（直接客户、普通渠道客户、金牌渠道、核心渠道、总代））
+    String CRM_CONTRACT_TYPE = "crm_contract_type"; // CRM 合同分类，
     String CRM_CUSTOMER_SOURCE = "crm_customer_source"; // CRM 客户来源
     String CRM_AUDIT_STATUS = "crm_audit_status"; // CRM 审批状态
     String CRM_PRODUCT_UNIT = "crm_product_unit"; // CRM 产品单位

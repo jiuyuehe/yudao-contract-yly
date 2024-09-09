@@ -1,9 +1,9 @@
 package cn.iocoder.yudao.module.crm.controller.admin.contract.vo.contract;
 
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmBusinessParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmContactParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerParseFunction;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.SysAdminUserParseFunction;
+import cn.iocoder.yudao.framework.common.validation.InEnum;
+import cn.iocoder.yudao.module.crm.enums.contract.CrmContractTypeEnum;
+import cn.iocoder.yudao.module.crm.enums.customer.CrmCustomerTypeEnum;
+import cn.iocoder.yudao.module.crm.framework.operatelog.core.*;
 import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
@@ -80,6 +80,24 @@ public class CrmContractSaveReqVO {
     @Schema(description = "备注", example = "你猜")
     @DiffLogField(name = "备注")
     private String remark;
+
+
+    /**
+     * 是否付清：true - 已付清，false - 未付清
+     */
+    @Schema(description = "是否付清", example = "false")
+    @DiffLogField(name = "是否付清")
+    private Boolean isPaidOff;
+
+    /**
+     * 合同类型：1 - 新签合同，2 - 维保合同
+     */
+    @Schema(description = "是否付清", example = "false")
+    @DiffLogField(name = "合同类型", function = CrmCustomerTypeParseFunction.NAME)
+    @InEnum(CrmContractTypeEnum.class)
+    private Integer contractType;
+
+
 
     @Schema(description = "产品列表")
     private List<Product> products;

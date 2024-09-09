@@ -22,12 +22,12 @@ public class CrmNoRedisDAO {
     /**
      * 合同 {@link cn.iocoder.yudao.module.crm.dal.dataobject.contract.CrmContractDO}
      */
-    public static final String CONTRACT_NO_PREFIX = "HT";
+    public static final String CONTRACT_NO_PREFIX = "YLY-HT";
 
     /**
      * 回款 {@link cn.iocoder.yudao.module.crm.dal.dataobject.receivable.CrmReceivablePlanDO}
      */
-    public static final String RECEIVABLE_PREFIX = "HK";
+    public static final String RECEIVABLE_PREFIX = "YLY-HK";
 
     @Resource
     private StringRedisTemplate stringRedisTemplate;

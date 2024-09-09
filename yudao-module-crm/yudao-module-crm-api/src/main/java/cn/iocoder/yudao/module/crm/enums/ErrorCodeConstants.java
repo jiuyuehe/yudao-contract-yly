@@ -105,4 +105,6 @@ public interface ErrorCodeConstants {
 
     // ========== 数据统计 1_020_022_000 ==========
     ErrorCode LIC_NOT_EXISTS = new ErrorCode(1_020_022_000, "授权lic管理不存在");
+    ErrorCode RECEIVABLES_NOT_EXISTS = new ErrorCode(1_020_022_001, "CRM 回款表，包含回款计划和实际回款的数据不存在");
+
 }

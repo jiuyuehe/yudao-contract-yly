@@ -1,7 +1,11 @@
 package cn.iocoder.yudao.module.crm.controller.admin.contract.vo.contract;
 
+import cn.iocoder.yudao.framework.common.validation.InEnum;
+import cn.iocoder.yudao.module.crm.enums.contract.CrmContractTypeEnum;
+import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerTypeParseFunction;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.mzt.logapi.starter.annotation.DiffLogField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -107,6 +111,21 @@ public class CrmContractRespVO {
     @Schema(description = "备注", example = "你猜")
     @ExcelProperty("备注")
     private String remark;
+
+    /**
+     * 是否付清：true - 已付清，false - 未付清
+     */
+    @Schema(description = "是否付清", example = "false")
+    @ExcelProperty("是否付清")
+    private Boolean isPaidOff;
+
+    /**
+     * 合同类型：1 - 新签合同，2 - 维保合同
+     */
+    @Schema(description = "合同类型", example = "false")
+    @ExcelProperty("合同类型")
+    private Integer contractType;
+
 
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @ExcelProperty("创建时间")

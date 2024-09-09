@@ -120,4 +120,15 @@ public class CrmContractDO extends BaseDO {
      */
     private String remark;
 
+
+    /**
+     * 是否付清：true - 已付清，false - 未付清
+     */
+    private Boolean isPaidOff;
+
+    /**
+     * 合同类型：1 - 新签合同，2 - 维保合同
+     */
+    private Integer contractType;
+
 }
