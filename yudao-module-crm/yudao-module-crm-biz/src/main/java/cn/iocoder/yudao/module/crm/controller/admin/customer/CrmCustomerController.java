@@ -61,13 +61,6 @@ public class CrmCustomerController {
 
 
     @Resource
-    private CrmContractService contractService;
-
-    @Resource
-    private CrmReceivableService receivableService;
-
-
-    @Resource
     private DeptApi deptApi;
     @Resource
     private AdminUserApi adminUserApi;

@@ -48,41 +48,45 @@ public interface CrmCustomerMapper extends BaseMapperX<CrmCustomerDO> {
                 .set(CrmCustomerDO::getOwnerUserId, ownerUserId));
     }
 
-    default PageResult<CrmCustomerDO> selectPage(CrmCustomerPageReqVO pageReqVO, Long ownerUserId) {
-        MPJLambdaWrapperX<CrmCustomerDO> query = new MPJLambdaWrapperX<>();
-        // 拼接数据权限的查询条件
-        if (Boolean.TRUE.equals(pageReqVO.getPool())) {
-            query.isNull(CrmCustomerDO::getOwnerUserId);
-        } else {
-            CrmPermissionUtils.appendPermissionCondition(query, CrmBizTypeEnum.CRM_CUSTOMER.getType(),
-                    CrmCustomerDO::getId, ownerUserId, pageReqVO.getSceneType());
-        }
-        // 拼接自身的查询条件
-        query.selectAll(CrmCustomerDO.class)
-                .likeIfPresent(CrmCustomerDO::getName, pageReqVO.getName())
-                .eqIfPresent(CrmCustomerDO::getMobile, pageReqVO.getMobile())
-                .eqIfPresent(CrmCustomerDO::getIndustryId, pageReqVO.getIndustryId())
-                .eqIfPresent(CrmCustomerDO::getLevel, pageReqVO.getLevel())
-                .eqIfPresent(CrmCustomerDO::getSource, pageReqVO.getSource())
-                .eqIfPresent(CrmCustomerDO::getFollowUpStatus, pageReqVO.getFollowUpStatus());
-
-        // backlog 查询
-        if (ObjUtil.isNotNull(pageReqVO.getContactStatus())) {
-            Assert.isNull(pageReqVO.getPool(), "pool 必须是 null");
-            LocalDateTime beginOfToday = LocalDateTimeUtil.beginOfDay(LocalDateTime.now());
-            LocalDateTime endOfToday = LocalDateTimeUtil.endOfDay(LocalDateTime.now());
-            if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_TODAY)) { // 今天需联系
-                query.between(CrmCustomerDO::getContactNextTime, beginOfToday, endOfToday);
-            } else if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_EXPIRED)) { // 已逾期
-                query.lt(CrmCustomerDO::getContactNextTime, beginOfToday);
-            } else if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_ALREADY)) { // 已联系
-                query.between(CrmCustomerDO::getContactLastTime, beginOfToday, endOfToday);
-            } else {
-                throw new IllegalArgumentException("未知联系状态：" + pageReqVO.getContactStatus());
-            }
-        }
-        return selectJoinPage(pageReqVO, CrmCustomerDO.class, query);
+   default PageResult<CrmCustomerDO> selectPage(CrmCustomerPageReqVO pageReqVO, Long ownerUserId) {
+    MPJLambdaWrapperX<CrmCustomerDO> query = new MPJLambdaWrapperX<>();
+    // 拼接数据权限的查询条件
+    if (Boolean.TRUE.equals(pageReqVO.getPool())) {
+        // 如果请求参数中的 pool 为 true，则查询公海客户（没有负责人）
+        query.isNull(CrmCustomerDO::getOwnerUserId);
+    } else {
+        // 否则，拼接数据权限的查询条件
+        CrmPermissionUtils.appendPermissionCondition(query, CrmBizTypeEnum.CRM_CUSTOMER.getType(),
+                CrmCustomerDO::getId, ownerUserId, pageReqVO.getSceneType());
     }
+    // 拼接自身的查询条件
+    query.selectAll(CrmCustomerDO.class)
+            .likeIfPresent(CrmCustomerDO::getName, pageReqVO.getName()) // 根据客户名称模糊查询
+            .eqIfPresent(CrmCustomerDO::getMobile, pageReqVO.getMobile()) // 根据客户手机号精确查询
+            .eqIfPresent(CrmCustomerDO::getIndustryId, pageReqVO.getIndustryId()) // 根据行业 ID 精确查询
+            .eqIfPresent(CrmCustomerDO::getLevel, pageReqVO.getLevel()) // 根据客户等级精确查询
+            .eqIfPresent(CrmCustomerDO::getSource, pageReqVO.getSource()) // 根据客户来源精确查询
+            .eqIfPresent(CrmCustomerDO::getFollowUpStatus, pageReqVO.getFollowUpStatus()); // 根据跟进状态精确查询
+
+    // backlog 查询
+    if (ObjUtil.isNotNull(pageReqVO.getContactStatus())) {
+        // 如果联系状态不为空，确保 pool 必须为 null
+        Assert.isNull(pageReqVO.getPool(), "pool 必须是 null");
+        LocalDateTime beginOfToday = LocalDateTimeUtil.beginOfDay(LocalDateTime.now());
+        LocalDateTime endOfToday = LocalDateTimeUtil.endOfDay(LocalDateTime.now());
+        if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_TODAY)) { // 今天需联系
+            query.between(CrmCustomerDO::getContactNextTime, beginOfToday, endOfToday);
+        } else if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_EXPIRED)) { // 已逾期
+            query.lt(CrmCustomerDO::getContactNextTime, beginOfToday);
+        } else if (pageReqVO.getContactStatus().equals(CrmCustomerPageReqVO.CONTACT_ALREADY)) { // 已联系
+            query.between(CrmCustomerDO::getContactLastTime, beginOfToday, endOfToday);
+        } else {
+            throw new IllegalArgumentException("未知联系状态：" + pageReqVO.getContactStatus());
+        }
+    }
+    // 返回分页结果
+    return selectJoinPage(pageReqVO, CrmCustomerDO.class, query);
+}
 
     default CrmCustomerDO selectByCustomerName(String name) {
         return selectOne(CrmCustomerDO::getName, name);
