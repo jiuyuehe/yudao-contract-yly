@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.crm.controller.admin.customer.vo.customer;
 import cn.iocoder.yudao.framework.common.pojo.PageParam;
 import cn.iocoder.yudao.framework.common.validation.InEnum;
 import cn.iocoder.yudao.module.crm.enums.common.CrmSceneTypeEnum;
+import cn.iocoder.yudao.module.crm.enums.customer.CrmCustomerTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -35,6 +36,10 @@ public class CrmCustomerPageReqVO extends PageParam {
 
     @Schema(description = "所属行业", example = "1")
     private Integer industryId;
+
+    @Schema(description = "客户类型", example = "1")
+    @InEnum(CrmCustomerTypeEnum.class)
+    private Integer type;
 
     @Schema(description = "客户等级", example = "1")
     private Integer level;

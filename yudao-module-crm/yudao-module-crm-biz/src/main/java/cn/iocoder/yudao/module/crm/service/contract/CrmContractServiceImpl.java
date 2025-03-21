@@ -420,15 +420,9 @@ public class CrmContractServiceImpl implements CrmContractService {
         LocalDateTime upcomingDate = now.plusDays(60);
 
         Long totalContracts = contractMapper.selectCount(null);
-        Long activeContracts = contractMapper.selectCountByCondition(now, null);
-        Long expiredContracts = contractMapper.selectCountByCondition(null, now);
-        Long upcomingExpiryContracts = contractMapper.selectCountByCondition(now, upcomingDate);
 
         Map<String, Long> statistics = new HashMap<>();
         statistics.put("totalContracts", totalContracts);
-        statistics.put("activeContracts", activeContracts);
-        statistics.put("expiredContracts", expiredContracts);
-        statistics.put("upcomingExpiryContracts", upcomingExpiryContracts);
 
         return statistics;
     }

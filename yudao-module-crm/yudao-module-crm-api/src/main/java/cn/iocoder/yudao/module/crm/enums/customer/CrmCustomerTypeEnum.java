@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.crm.enums.customer;
 
-import cn.iocoder.yudao.framework.common.core.IntArrayValuable;
+import cn.iocoder.yudao.framework.common.core.ArrayValuable;
+import cn.iocoder.yudao.module.crm.enums.contract.CrmContractTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -14,15 +15,15 @@ import java.util.Arrays;
  */
 @Getter
 @AllArgsConstructor
-public enum CrmCustomerTypeEnum implements IntArrayValuable {
+public enum CrmCustomerTypeEnum implements ArrayValuable<Integer> {
 
     DIRECT(0, "直接客户"),
-    CHANNEL(1, "渠道客户"),
-    GOLDCH(2, "金牌代理"),
-    BAICH(3, "白金代理");
+    CHANNEL(1, "金牌渠道客户"),
+    GOLDCH(2, "行业总代理战略合作"),
+    BAICH(3, "区域总代理战略合作"),
+    PARTNERS(4, "生态合作伙伴");
 
-    public static final int[] ARRAYS = Arrays.stream(values()).mapToInt(CrmCustomerTypeEnum::getLevel).toArray();
-
+    public static final Integer[] ARRAYS = Arrays.stream(values()).map(CrmCustomerTypeEnum::getLevel).toArray(Integer[]::new);
     /**
      * 状态
      */
@@ -33,7 +34,7 @@ public enum CrmCustomerTypeEnum implements IntArrayValuable {
     private final String name;
 
     @Override
-    public int[] array() {
+    public Integer[] array() {
         return ARRAYS;
     }
 
