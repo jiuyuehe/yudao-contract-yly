@@ -1,6 +1,6 @@
 package cn.iocoder.yudao.module.crm.enums.contract;
 
-import cn.iocoder.yudao.framework.common.core.IntArrayValuable;
+import cn.iocoder.yudao.framework.common.core.ArrayValuable;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -13,13 +13,13 @@ import java.util.Arrays;
  */
 @RequiredArgsConstructor
 @Getter
-public enum CrmContractTypeEnum implements IntArrayValuable {
+public enum CrmContractTypeEnum implements ArrayValuable<Integer> {
 
     NEW(1, "新签合同"),
     MAINTENANCE(2, "维保合同"),
     OTHER(3, "其他合同");
 
-    public static final int[] ARRAYS = Arrays.stream(values()).mapToInt(CrmContractTypeEnum::getStatus).toArray();
+    public static final Integer[] ARRAYS = Arrays.stream(values()).map(CrmContractTypeEnum::getStatus).toArray(Integer[]::new);
 
     /**
      * 场景类型
@@ -31,7 +31,7 @@ public enum CrmContractTypeEnum implements IntArrayValuable {
     private final String name;
 
     @Override
-    public int[] array() {
+    public Integer[] array() {
         return ARRAYS;
     }
 

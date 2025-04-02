@@ -66,6 +66,12 @@ public class CrmReceivablePlanDO extends BaseDO {
      * 枚举 {@link CrmReceivableReturnTypeEnum}
      */
     private Integer returnType;
+
+    /**
+     * 计划回款百分比
+     */
+    private Integer pricePercent;
+
     /**
      * 计划回款金额，单位：元
      */
@@ -84,14 +90,23 @@ public class CrmReceivablePlanDO extends BaseDO {
      * 提醒日期
      */
     private LocalDateTime remindTime;
+
+
+    /**
+     * 发票是否开具
+     */
+    private Boolean invoiceStatus;
+
+    /**
+     * 发票开具时间
+     */
+    private LocalDateTime invoiceDate;
+
     /**
      * 备注
      */
     private String remark;
 
-    /**
-     * 发票是否开具
-     */
-    private Boolean invoiceIssued;
+
 
 }
