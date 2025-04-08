@@ -1,6 +1,8 @@
 package cn.iocoder.yudao.module.crm.service.lic;
 
 import java.util.*;
+
+import cn.iocoder.yudao.module.crm.dal.dataobject.lic.LicDetailDO;
 import jakarta.validation.*;
 import cn.iocoder.yudao.module.crm.controller.admin.lic.vo.*;
 import cn.iocoder.yudao.module.crm.dal.dataobject.lic.LicDO;
@@ -50,6 +52,14 @@ public interface LicService {
      * @param pageReqVO 分页查询
      * @return 授权lic管理分页
      */
-    PageResult<LicDO> getLicPage(LicPageReqVO pageReqVO);
+    PageResult<LicDetailDO> getLicPage(LicPageReqVO pageReqVO);
+
+    /**
+     * 获得授权lic管理分页
+     *
+     * @param pageReqVO 分页查询
+     * @return 授权lic管理分页
+     */
+    PageResult<LicDO> exportLicPage(LicPageReqVO pageReqVO);
 
 }

@@ -1,5 +1,6 @@
 package cn.iocoder.yudao.module.crm.dal.dataobject.lic;
 
+import cn.iocoder.yudao.module.crm.dal.dataobject.business.CrmBusinessDO;
 import lombok.*;
 import java.util.*;
 import java.time.LocalDateTime;
@@ -86,5 +87,12 @@ public class LicDO extends BaseDO {
      * 授权码
      */
     private String code;
+
+    /**
+     * 商机编号，非必须
+     *
+     * 关联 {@link CrmBusinessDO#getId()}
+     */
+    private Long businessId;
 
 }

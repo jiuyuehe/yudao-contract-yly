@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.crm.service.lic;
 
 import cn.iocoder.yudao.module.crm.dal.dataobject.contact.CrmContactDO;
 import cn.iocoder.yudao.module.crm.dal.dataobject.contract.CrmContractDO;
+import cn.iocoder.yudao.module.crm.dal.dataobject.lic.LicDetailDO;
 import com.mzt.logapi.context.LogRecordContext;
 import com.mzt.logapi.starter.annotation.LogRecord;
 import lombok.val;
@@ -11,6 +12,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.stream.Collectors;
+
 import cn.iocoder.yudao.module.crm.controller.admin.lic.vo.*;
 import cn.iocoder.yudao.module.crm.dal.dataobject.lic.LicDO;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
@@ -93,7 +96,12 @@ public class LicServiceImpl implements LicService {
     }
 
     @Override
-    public PageResult<LicDO> getLicPage(LicPageReqVO pageReqVO) {
+    public PageResult<LicDetailDO> getLicPage(LicPageReqVO pageReqVO) {
+      return licMapper.selectPageByBizName(pageReqVO);
+    }
+
+    @Override
+    public PageResult<LicDO> exportLicPage(LicPageReqVO pageReqVO) {
         return licMapper.selectPage(pageReqVO);
     }
 

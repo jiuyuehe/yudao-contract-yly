@@ -2,6 +2,10 @@ spring:
   application:
     name: yudao-server-crm
 
+  sql:
+    init:
+      mode: never # 禁用 Spring Boot 自动创建数据库表结构
+
   profiles:
     active: local
 

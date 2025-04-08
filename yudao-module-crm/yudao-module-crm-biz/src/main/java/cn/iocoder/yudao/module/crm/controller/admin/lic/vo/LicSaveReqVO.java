@@ -67,4 +67,8 @@ public class LicSaveReqVO {
     @NotEmpty(message = "授权码不能为空")
     private String code;
 
+    @Schema(description = "商机id", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "授权码不能为空")
+    private Integer businessId;
+
 }

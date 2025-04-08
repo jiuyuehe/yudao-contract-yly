@@ -65,4 +65,10 @@ public class LicRespVO {
     @ExcelProperty("授权码")
     private String code;
 
+    @Schema(description = "商机名称")
+    private String businessName;
+
+    @Schema(description = "商机id")
+    private Integer businessId;
+
 }

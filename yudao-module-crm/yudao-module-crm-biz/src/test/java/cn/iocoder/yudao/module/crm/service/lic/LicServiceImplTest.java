@@ -1,8 +1,10 @@
 package cn.iocoder.yudao.module.crm.service.lic;
 
+import cn.iocoder.yudao.module.crm.dal.dataobject.business.CrmBusinessDO;
+import cn.iocoder.yudao.module.crm.dal.dataobject.lic.LicDetailDO;
+import cn.iocoder.yudao.module.crm.dal.mysql.business.CrmBusinessMapper;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.mock.mockito.MockBean;
 
 import jakarta.annotation.Resource;
 
@@ -43,6 +45,9 @@ public class LicServiceImplTest extends BaseDbUnitTest {
 
     @Resource
     private LicMapper licMapper;
+
+    @Resource
+    private CrmBusinessMapper cbzMapper;
 
     @Test
     public void testCreateLic_success() {
@@ -158,11 +163,36 @@ public class LicServiceImplTest extends BaseDbUnitTest {
        reqVO.setCode(null);
 
        // 调用
-       PageResult<LicDO> pageResult = licService.getLicPage(reqVO);
+       PageResult<LicDetailDO> pageResult = licService.getLicPage(reqVO);
        // 断言
        assertEquals(1, pageResult.getTotal());
        assertEquals(1, pageResult.getList().size());
        assertPojoEquals(dbLic, pageResult.getList().get(0));
     }
+
+
+    @Test
+    public void getLicPage_returnsCorrectPageResult() {
+        // mock data
+        LicDO dbLic = randomPojo(LicDO.class, o -> o.setBusinessId(1L));
+        licMapper.insert(dbLic);
+        // mock business data
+        CrmBusinessDO dbBusiness = randomPojo(CrmBusinessDO.class, o -> o.setId(1L));
+        // Assuming you have a business mapper to insert the business data
+        cbzMapper.insert(dbBusiness);
+        // prepare request
+        LicPageReqVO reqVO = new LicPageReqVO();
+        reqVO.setBusinessName("Test Business");
+
+        // call
+        PageResult<LicDetailDO> pageResult = licService.getLicPage(reqVO);
+
+        // assert
+        assertEquals(1, pageResult.getTotal());
+        assertEquals(1, pageResult.getList().size());
+        assertEquals("Test Business", pageResult.getList().get(0).getBusinessName());
+    }
+
+
 
 }
