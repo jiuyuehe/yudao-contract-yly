@@ -2,7 +2,6 @@ package cn.iocoder.yudao.module.crm.controller.admin.contract.vo.contract;
 
 import cn.iocoder.yudao.framework.common.validation.InEnum;
 import cn.iocoder.yudao.module.crm.enums.contract.CrmContractTypeEnum;
-import cn.iocoder.yudao.module.crm.framework.operatelog.core.CrmCustomerTypeParseFunction;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
 import cn.idev.excel.annotation.ExcelProperty;
 import com.mzt.logapi.starter.annotation.DiffLogField;

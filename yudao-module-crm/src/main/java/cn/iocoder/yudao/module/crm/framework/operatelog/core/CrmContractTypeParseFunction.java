@@ -35,7 +35,7 @@ public class CrmContractTypeParseFunction implements IParseFunction {
         if (StrUtil.isEmptyIfStr(value)) {
             return "";
         }
-        return DictFrameworkUtils.getDictDataLabel(CRM_CONTRACT_TYPE, value.toString());
+        return DictFrameworkUtils.parseDictDataLabel(CRM_CONTRACT_TYPE, value.toString());
     }
 
 }

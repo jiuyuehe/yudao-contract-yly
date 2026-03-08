@@ -5,6 +5,7 @@ import cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEventListen
 import cn.iocoder.yudao.module.crm.service.receivable.CrmReceivableService;
 import cn.iocoder.yudao.module.crm.service.receivable.CrmReceivableServiceImpl;
 import jakarta.annotation.Resource;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.stereotype.Component;
 
 /**
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Component;
  * @author HUIHUI
  */
 @Component
+@ConditionalOnClass(name = "cn.iocoder.yudao.module.bpm.api.event.BpmProcessInstanceStatusEventListener")
 public class CrmReceivableStatusListener extends BpmProcessInstanceStatusEventListener {
 
     @Resource
